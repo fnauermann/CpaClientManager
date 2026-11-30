@@ -6,6 +6,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.Data.Migration;
 using OrchardCore.Modules;
+using OrchardCore.Security.Permissions;
 
 namespace CpaClientManager.Core;
 
@@ -16,7 +17,10 @@ public sealed class Startup : StartupBase
         // Makes the C#-class ClientPart known to Orchard as a content part
         services.AddContentPart<ClientPart>().UseDisplayDriver<ClientPartDisplayDriver>().AddHandler<ClientPartHandler>();
 
-        // Registers the migration that creates the "Client" content type.
+        // Registers the migration that creates the "Client" content type
         services.AddDataMigration<Migrations>();
+
+        // Registers the ViewClients permission so it can be assigned to roles in the admin
+        services.AddPermissionProvider<Permissions>();
     }
 }

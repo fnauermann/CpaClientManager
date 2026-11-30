@@ -1,6 +1,7 @@
 using CpaClientManager.Core.Models;
 using CpaClientManager.Core.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using YesSql;
@@ -11,14 +12,22 @@ public sealed class ClientController : Controller
 {
     private readonly ISession _session;
 
-    public ClientController(ISession session)
+    private readonly IAuthorizationService _authorizationService;
+
+    public ClientController(ISession session, IAuthorizationService authorizationService)
     {
         _session = session;
+        _authorizationService = authorizationService;
     }
 
     [Route("clients")]
     public async Task<IActionResult> Index()
     {
+        if (!await _authorizationService.AuthorizeAsync(User, Permissions.ViewClients))
+        {
+            return Forbid();
+        }
+
         var contentItems = await _session
             .Query<ContentItem, ContentItemIndex>(index => index.ContentType == "Client" && index.Published)
             .ListAsync();
