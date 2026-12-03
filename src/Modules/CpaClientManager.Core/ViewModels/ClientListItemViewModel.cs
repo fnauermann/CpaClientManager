@@ -1,5 +1,6 @@
 namespace CpaClientManager.Core.ViewModels;
 
+// Holds client values for client list
 public class ClientListItemViewModel
 {
     public string ContentItemId { get; set; } = string.Empty;

@@ -8,6 +8,7 @@ using YesSql;
 
 namespace CpaClientManager.Core.Controllers;
 
+// Controller for the Client List Page
 public sealed class ClientController : Controller
 {
     private readonly ISession _session;
@@ -23,6 +24,7 @@ public sealed class ClientController : Controller
     [Route("clients")]
     public async Task<IActionResult> Index()
     {
+        // Denies access before any data is queried
         if (!await _authorizationService.AuthorizeAsync(User, Permissions.ViewClients))
         {
             return Forbid();

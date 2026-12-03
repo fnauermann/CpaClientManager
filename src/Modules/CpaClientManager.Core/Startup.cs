@@ -10,11 +10,12 @@ using OrchardCore.Security.Permissions;
 
 namespace CpaClientManager.Core;
 
+// Registers the services of this module with Orchard
 public sealed class Startup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        // Makes the C#-class ClientPart known to Orchard as a content part
+        // Makes the C#-class ClientPart known to Orchard as a content part and adds driver and handler
         services.AddContentPart<ClientPart>().UseDisplayDriver<ClientPartDisplayDriver>().AddHandler<ClientPartHandler>();
 
         // Registers the migration that creates the "Client" content type
